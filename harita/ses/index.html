@@ -1,0 +1,47 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mafya Dünya — seslendirme denemesi</title>
+<style>
+body{margin:0;background:#12151c;color:#efe6d2;font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:64rem;margin:auto;padding:1rem}
+a{color:#d4ad62}h1{color:#d4ad62;font-size:1.5rem;margin:.6rem 0}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin:1rem 0}
+.s{border:1px solid #d4ad6288;border-radius:12px;padding:1rem;background:#1b1f29;display:flex;flex-direction:column;gap:.6rem}
+.s.sec{border:2px solid #d4ad62;box-shadow:0 0 0 3px #d4ad6233}
+.s h2{margin:0;font-size:1.15rem;color:#d4ad62}.s p{margin:0;font-size:.92rem;color:#c9bfa8;flex:1}
+button{font:bold 16px system-ui,sans-serif;min-height:48px;border-radius:10px;border:1px solid #d4ad62;background:#262b38;color:#efe6d2}
+button.a{background:#d4ad62;color:#12151c}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:3px solid #d4ad62;color:#d9cfb8;font-style:italic}
+small{color:#a99c80}#son{font-weight:bold;color:#d4ad62;min-height:1.5em}
+label{font:15px system-ui,sans-serif;display:flex;gap:.5rem;align-items:center;min-height:44px}input{width:22px;height:22px}
+</style><main>
+<p><a href="../">‹ Haritaya dön</a></p>
+<h1>🔊 Seslendirme denemesi</h1>
+<p>Belgesel girişinin metni, üç ayrı sesle. Oyuna henüz konmadı; dinle, beğendiğini seç.</p>
+<blockquote id="metin">Yüzyıl dönüyor. Limanlarda vapur düdükleri, arka sokaklarda fısıltılar var. İmparatorluklar yaşlı, hırslar genç. Bir gün savaş çıkacak, sınırlar kâğıt gibi yırtılacak. İçki yasaklanacak; servetler bir gecede kurulacak, bir gecede yıkılacak. Şimdi yıl bin dokuz yüz. Daha kimse adını bilmiyor.</blockquote>
+<label><input type="checkbox" id="muzik" checked> Alttan çok hafif müzik</label>
+<div class="k">
+<div class="s" id="ka"><h2>A · Telefonun kendi sesi</h2><p id="ap">Cihazın hazır konuşma sesi. Ücretsiz, indirmesiz; her cihazda başka ses çıkar.</p><button class="a" onclick="cal('a')">▶ Dinle</button><button onclick="sec('a')">Bu sesi seç</button></div>
+<div class="s" id="kb"><h2>B · Doğal anlatıcı</h2><p>Bilgisayarda açık kaynak programla (Chatterbox, MIT lisansı) üretildi. 23 saniye.</p><button class="a" onclick="cal('b')">▶ Dinle</button><button onclick="sec('b')">Bu sesi seç</button></div>
+<div class="s" id="kc"><h2>C · Ağır ve tok anlatıcı</h2><p>B'nin aynı okuması; %10 yavaş, iki yarım tona yakın kalın, uzun duraklar. 27 saniye.</p><button class="a" onclick="cal('c')">▶ Dinle</button><button onclick="sec('c')">Bu sesi seç</button></div>
+</div>
+<button id="dur" onclick="sus()" style="width:100%">■ Durdur</button>
+<p id="son"></p>
+<p><small>B ve C yapay sestir ve içinde duyulmayan bir "yapay ses" damgası taşır. Müzik bu oyun için bilgisayarda üretildi (CC0).</small></p>
+</main><script>
+var ses=new Audio(),alt=new Audio();
+function sus(){ses.pause();alt.pause();if(window.speechSynthesis)speechSynthesis.cancel()}
+function cal(k){sus();var m=document.getElementById('muzik').checked;
+ if(k=='a'){if(!window.speechSynthesis){document.getElementById('ap').textContent='Bu tarayıcıda hazır konuşma sesi yok.';return}
+  if(m){alt.src='muzik_kisik.wav';alt.play()}
+  var u=new SpeechSynthesisUtterance(document.getElementById('metin').textContent);u.lang='tr-TR';u.rate=.9;u.pitch=.9;
+  var l=speechSynthesis.getVoices().filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf('tr')==0});
+  if(l.length){u.voice=l[0];document.getElementById('ap').textContent='Cihazındaki ses: '+l[0].name}else{document.getElementById('ap').textContent='Cihazında Türkçe ses bulunamadı; varsayılan sesle okunur.'}
+  u.onend=function(){alt.pause()};speechSynthesis.speak(u);return}
+ ses.src=k+(m?'_muzikli':'')+'.wav';ses.play()}
+function goster(){var s=localStorage.getItem('mafya_ses');['a','b','c'].forEach(function(k){document.getElementById('k'+k).className='s'+(s==k?' sec':'')});
+ document.getElementById('son').textContent=s?'Seçimin kaydedildi: '+s.toUpperCase()+'. Sohbete "SES '+s.toUpperCase()+'" yaz.':''}
+function sec(k){localStorage.setItem('mafya_ses',k);goster()}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+goster();
+</script></html>

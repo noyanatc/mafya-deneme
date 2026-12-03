@@ -1,0 +1,44 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mafya Dünya — deneme</title>
+<style>body{margin:0;background:#0d0f14;color:#eee;font:18px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.5rem}h1{color:#c9a227;margin:.2rem 0}h2{color:#c9a227;font-size:1.1rem;margin:1.6rem 0 .3rem}
+a{color:#c9a227}a.oyna{display:block;margin:1.2rem 0;padding:1.4rem;border-radius:14px;background:#c9a227;color:#14110a;
+text-decoration:none;text-align:center;font-size:2rem;font-weight:800}a.oyna.h{background:#f6efde;color:#8c2f39;font-size:1.5rem}a.d{display:block;margin:.6rem 0;padding:.9rem;border:2px solid #c9a227;
+border-radius:10px;color:#fff;text-decoration:none;text-align:center;background:#20252f}
+.cevir{display:none;background:#3a2f0e;border:1px solid #c9a227;border-radius:10px;padding:.7rem 1rem}
+@media (orientation:portrait){.cevir{display:block}}.not{background:#171a21;border-left:4px solid #c9a227;padding:.6rem 1rem;margin:1.4rem 0}
+ol{padding-left:1.3rem;margin:.3rem 0}li{margin:.25rem 0}small{color:#aaa}</style>
+<main><h1>Mafya Dünya</h1>
+<p>1900'de bir limanda adı bilinmeyen bir ailesin; 1933'e kadar dünyanın haritasına nüfuzunu yay.</p>
+<a class="oyna" href="harita/?oyun=1&v=c7f188f">▶ OYNA</a>
+<div class="not" id="kontrol"><b>Açılış kontrolü</b><ul id="kl" style="margin:.3rem 0;padding-left:1.1rem;list-style:none"></ul><p id="ic" style="margin:.3rem 0"></p></div>
+<script>(function(){
+var ua=navigator.userAgent,l=[],ios=/iPhone|iPad|iPod/.test(ua);
+var ic=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram|; wv\)|GSA\//.test(ua)||(ios&&!/Safari\//.test(ua));
+var gl=null,en=0;try{gl=document.createElement('canvas').getContext('webgl2');if(gl)en=gl.getParameter(gl.MAX_TEXTURE_SIZE);}catch(e){}
+var bel=navigator.deviceMemory||0;
+function s(ok,t){l.push('<li>'+(ok?'🟢 ':'🔴 ')+t+'</li>');}
+s(!ic,ic?'Uygulama içi tarayıcıdasın (WhatsApp / Telegram / Instagram) — oyun burada açılmayabilir':'Tam tarayıcı');
+s(!!gl,gl?'Ekran kartı desteği (WebGL2) var':'Ekran kartı desteği (WebGL2) YOK — oyun açılmaz');
+s(bel===0||bel>=3,bel?('Bellek '+bel+' GB'+(bel<3?' — hafif kip açılacak':'')):'Bellek ölçülemedi (iPhone bildirmez) — sorun değil');
+document.getElementById('kl').innerHTML=l.join('');
+if(ic){document.getElementById('ic').innerHTML=ios?'<b>Çözüm:</b> ekrandaki <b>···</b> ya da <b>Paylaş</b> düğmesine bas → <b>Safari’de aç</b>.':'<b>Çözüm:</b> sağ üstteki <b>⋮</b> düğmesine bas → <b>Chrome’da aç</b> (ya da “Tarayıcıda aç”).';}
+var hafif=(bel&&bel<3)||(en&&en<8192);
+document.querySelector('a.oyna').href='harita/?oyun=1&v=c7f188f'+(hafif?'&hafif=1':'');
+})();</script>
+<a class="d" href="harita/?olcum=1">📏 Telefonunu ölç (1 dakika)</a>
+<a class="d" href="MafyaDunya.apk" download>⬇ Android uygulaması (APK, 67 MB)</a>
+<p class="cevir">📱↻ Oynamadan önce <b>telefonunu yan çevir</b> (otomatik döndürme açık olsun). Oyun yatay ekranda açılır.</p>
+<p class="not">Bu bir <b>deneme sürümüdür</b>; kayıtlar yeni sürümde silinebilir. Fikrini oyunun içinden yolla: <b>Menü → Görüş gönder</b>.</p>
+<h2>Android</h2>
+<ol><li>Yukarıdaki <b>OYNA</b>'ya bas, telefonu yan çevir. (Kurulum gerekmez.)</li>
+<li>Uygulama olarak istersen: aşağıdan APK dosyasını (Android kurulum dosyası) indirip aç; sorarsa "bu kaynaktan yüklemeye izin ver" de.</li>
+<li><b>Yükle</b> → <b>Aç</b>. İlk oyunda rehber yol gösterir.</li></ol>
+<h2>iPhone</h2>
+<ol><li>Bu sayfayı <b>Safari</b>'de aç, <b>OYNA</b>'ya bas.</li><li>Telefonu yan çevir (ekran döndürme kilidi kapalı olsun).</li>
+<li>Tam ekran için: Safari'de <b>Paylaş</b> → <b>Ana Ekrana Ekle</b>, sonra oradan aç.</li></ol>
+<h2>Geliştirici</h2>
+<a class="d" href="harita/">🗺 Harita denemesi (belgesel, nüfuz)</a>
+<p><small>İlk açılış yaklaşık 45 MB indirir; Wi-Fi önerilir. English: OYNA, then Settings → Language.<br>
+Sürüm: c7f188f 03.12.2026 · <a href="tasarim.html">tasarım taslağı</a></small></p></main></html>

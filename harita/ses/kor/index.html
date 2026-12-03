@@ -1,0 +1,24 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Hangi ses? — Mafya Dünya</title>
+<style>body{margin:0;background:#12151c;color:#efe6d2;font:17px/1.5 Georgia,serif}main{max-width:44rem;margin:auto;padding:1rem}h1{color:#d4ad62;font-size:1.5rem}
+.s{border:1px solid #d4ad6288;border-radius:12px;padding:1rem;background:#1b1f29;margin:.8rem 0}.s.sec{border:2px solid #d4ad62;box-shadow:0 0 0 3px #d4ad6233}.s h2{margin:0 0 .6rem;color:#d4ad62;font-size:1.15rem}
+.d{display:flex;gap:.6rem;flex-wrap:wrap}button{font:bold 16px system-ui,sans-serif;min-height:48px;padding:0 1rem;border-radius:10px;border:1px solid #d4ad62;background:#262b38;color:#efe6d2;flex:1}button.a{background:#d4ad62;color:#12151c}
+#son{color:#d4ad62;font-weight:bold;min-height:1.6em}small{color:#a99c80}</style><main>
+<h1>Hangi ses oyunu daha iyi anlatıyor?</h1>
+<p>Aynı metin, farklı sesler. Hepsini dinle, sonra birine "En iyisi bu" de. Kimin ya da neyin sesi olduğu gizli; sıra herkeste karışık.</p>
+<div id="l"></div><button id="dur" style="width:100%">■ Durdur</button>
+<p id="son"></p><button id="gonder" class="a" style="width:100%" disabled>Görüş gönder</button>
+<p><small>Görüş gönder telefonunun paylaş menüsünü açar; mesajı oyunu sana gönderen kişiye yolla.</small></p></main><script>
+const METIN="Yüzyıl dönüyor. Limanlarda vapur düdükleri, arka sokaklarda fısıltılar var. İmparatorluklar yaşlı, hırslar genç. Bir gün savaş çıkacak, sınırlar kâğıt gibi yırtılacak. İçki yasaklanacak; servetler bir gecede kurulacak, bir gecede yıkılacak. Şimdi yıl bin dokuz yüz. Daha kimse adını bilmiyor.";
+const K=['K7','M2','R4','T9'];let sira=K.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),sec=null,ses=new Audio(),alt=new Audio();
+function sus(){ses.pause();alt.pause();if(window.speechSynthesis)speechSynthesis.cancel()}
+function cal(k){sus();if(k=='T9'){if(!window.speechSynthesis)return;alt.src='../muzik_kisik.wav';alt.play();const u=new SpeechSynthesisUtterance(METIN);u.lang='tr-TR';u.rate=.9;u.pitch=.9;u.onend=()=>alt.pause();speechSynthesis.speak(u)}else{ses.src=k.toLowerCase()+'.wav';ses.play()}}
+async function kur(){const v=[];for(const k of sira){if(k=='T9'){if(window.speechSynthesis)v.push(k)}else{try{const r=await fetch(k.toLowerCase()+'.wav',{method:'HEAD'});if(r.ok)v.push(k)}catch(e){}}}
+ sira=v;const l=document.getElementById('l');sira.forEach((k,i)=>{const d=document.createElement('div');d.className='s';d.innerHTML='<h2>Ses '+(i+1)+'</h2><div class="d"><button class="a">▶ Dinle</button><button>En iyisi bu</button></div>';const b=d.querySelectorAll('button');b[0].onclick=()=>cal(k);b[1].onclick=()=>{sec=k;document.querySelectorAll('.s').forEach(x=>x.classList.remove('sec'));d.classList.add('sec');document.getElementById('son').textContent='Seçimin: Ses '+(i+1);document.getElementById('gonder').disabled=false};l.append(d)});
+ if(!sira.includes('K7'))document.getElementById('son').textContent='Seslerden biri henüz eklenmedi.'}
+document.getElementById('dur').onclick=sus;
+document.getElementById('gonder').onclick=async()=>{const t='Mafya Dünya ses denemesi — en iyisi: '+sec+' (dinlediğim sıra: '+sira.join(' ')+')';try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(t);document.getElementById('son').textContent='Kopyalandı; mesaj olarak yapıştır: '+t}catch(e){document.getElementById('son').textContent=t}};
+kur();
+</script></html>

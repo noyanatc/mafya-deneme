@@ -1,0 +1,326 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mafya Dünya — tasarım taslağı</title>
+<style>body{margin:0;background:#0d0f14;color:#e8e8e8;font:17px/1.55 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:1.2rem}
+h1,h2{color:#c9a227;line-height:1.25}h2{margin-top:2.2rem;border-top:1px solid #333;padding-top:1rem}a{color:#c9a227}
+blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid #c9a227;background:#171a21}.t{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:15px;min-width:100%}th,td{border:1px solid #3a3f4a;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:#20252f}li{margin:.4rem 0}</style><main><p><a href="./">‹ Deneme sayfası</a></p>
+<h1>Mafya Dünya — Tasarım (2. tasarım, 01.12.2026)</h1>
+<p><b>ONAYLANDI 01.12.2026 (Noyan).</b></p>
+<p>Eski tasarım: <code>TASARIM_v07_eski.md</code> (0.7'ye kadar). Bu belge Noyan'ın 3. notunu ve 01.12.2026 06:50 kararlarını (PLAN.md "Kararlar") esas alır. Sayılar başlangıç önerisidir; denemeyle ayarlanır.</p>
+<h2>a) Tek cümle ve vizyon</h2>
+<blockquote><b>1900'de bir limanda adı bilinmeyen bir ailesin; 1933'e kadar dünyanın haritasına nüfuzunu mürekkep gibi yay.</b></blockquote>
+<p>1900–1933 <b>başlangıç dönemidir</b>; oyun dönem dönem günümüze ve ötesine uzar (b: dönem kuralı, n: 1933 sonrası).</p>
+<ul>
+<li>Zaman akar, dünya seni beklemez: savaş çıkar, imparatorluk dağılır, içki yasaklanır.</li>
+<li>Harita oyunun kendisidir. Toprak boyamazsın; nüfuzun bir şehirden komşularına, limandan limana bulut gibi yayılır.</li>
+<li>Gerçek olgular, uydurma aileler. Her karar kısa, her sonucun nedeni yazılı.</li>
+<li>His: 1920'ler belgeseli izlerken kumandanın sende olması.</li>
+</ul>
+<h2>b) Zaman modeli</h2>
+<div class="t"><table>
+<tr><th>Konu</th><th>Kural</th></tr>
+<tr><td>Akış</td><td>Tur yok. ⏸ / ▶. 1x = 1 oyun günü / saniye; 2x, 3x, 5x, 10x. Yavaş telefonda iş yetişmezse <b>zaman işi geçmez</b>: üç günlük iş birikince gün ilerlemez, hız kendiliğinden düşer</td></tr>
+<tr><td>Geri sarma</td><td><b>YOK.</b> Harita denemesindeki yıl kaydırıcısı yalnız denemedir</td></tr>
+<tr><td>Kendiliğinden durma</td><td>Büyük olayda, karar kartında, uygulama arka plana geçince. Dönünce durmuş kalır. Ayar: Hep / Yalnız büyükler (varsayılan) / Hiç. Karar kartı ayardan bağımsız hep durdurur</td></tr>
+<tr><td>Uygulama kapalıyken</td><td>Zaman akmaz</td></tr>
+<tr><td>Tarih</td><td>Gün numarası (0 = 1 Ocak 1900). 1900–1933 = <b>12.418 gün</b></td></tr>
+<tr><td><b>Dönem kuralı</b></td><td>Motor ve kayıt <b>dönemden bağımsızdır</b>. Dönem bir veri paketidir: başlangıç günü, bitiş günü, sınırlar, olaylar, ulaşım, ekonomi. "1933" hiçbir yerde koda yazılmaz; gün motoru dönemin bitişine gelince durur ve "dönem bitti" der, oyunu bitirmez</td></tr>
+<tr><td>Dönem sonu</td><td>Gazete özeti + puan + 20 sn belgesel + "Sonraki dönem yakında". Kayıt korunur; sonraki dönem gelince aynı aileyle sürer</td></tr>
+</table></div>
+<p><b>Bir oyun ne kadar sürer (hiç durmadan):</b> 1x ≈ 3 sa 27 dk · 2x ≈ 1 sa 43 dk · 3x ≈ 69 dk · 5x ≈ 41 dk · 10x ≈ 21 dk. Ayrıca "sonraki büyük olaya atla" (N tuşu).</p>
+<p><b>İşlerin zamanı</b></p>
+<div class="t"><table>
+<tr><th>Ne zaman</th><th>Ne</th></tr>
+<tr><td>Her gün (hafif)</td><td>Yürüyen birlikler bir gün ilerler · para akışı · günün olayı · sürtüşme zarı (yalnız bulutların değdiği iller)</td></tr>
+<tr><td>Ayda bir, il il (ağır)</td><td>Rakip aklı, nüfuz yayılması, polis ve basın, il dengesi. Her il ayın <b>ilk 28 gününden</b> sabit birine düşer: günde 89–90 il, 29–31'inde iş yok. (30'a bölmek şubatta 2 günlük ili atlıyordu; paket 1'de bulundu.)</td></tr>
+<tr><td>Her ayın 1'i</td><td>Otomatik kayıt, aylık özet (yalnız değişen şeyler)</td></tr>
+</table></div>
+<p><b>Hız bütçesi: telefonda gün tiki %95 ≤ 8 ms.</b> Neden: eski tur sonu telefonda 166–197 ms; 5x'te saniyede 5 gün geçer, bölünmezse donar. Ölçüldü (01.12.2026, 0.7'nin il başına maliyeti 17,6 µs; tarayıcıda, sahte yükle, 5x; telefon = 900×420 ×2 ekran, işlemci yavaşlatılmış):</p>
+<div class="t"><table>
+<tr><th>Yöntem</th><th>Bilgisayar</th><th>İşlemci 4 kat yavaş</th><th>İşlemci 6 kat yavaş</th></tr>
+<tr><td>Bölmeden (her gün 2.497 il)</td><td>171 ms · en yavaş %5 FPS 7</td><td>318–362 ms · 7</td><td>1.096 ms · 7</td></tr>
+<tr><td>Ayın günlerine bölünmüş (günde 83 il)</td><td>2,4–10 ms · 75–270</td><td><b>20–22 ms</b> · 42–51</td><td>16–33 ms · 40–43</td></tr>
+<tr><td><b>+ günün karelerine de yayılmış</b> (karede en çok 3 ms)</td><td>2,3–3,2 ms · 80–256</td><td><b>3,4–4,0 ms</b> · 45–94</td><td><b>3,7–4,1 ms</b> · 31–55</td></tr>
+</table></div>
+<ul>
+<li><b>Karar:</b> ayın günlerine bölmek tek başına yetmiyor; iş ayrıca karelere yayılır. Birikme ölçüldü: en çok 247 il (üç gün); hiç kaybolmuyor, en geç birkaç gün içinde bitiyor.</li>
+<li><b>Paket 1'de kuruldu</b> (<code>harita_deneme/cekirdek/</code>): iki saat var, takvim ve iş. İş sırası hep aynıdır (gün başı → o günün illeri → sonraki gün); takvim işten en çok 3 gün önde gider. Oyuncunun emri ertesi günün başında uygulanır; karar kartı çıkınca iş tam o noktada durur, cevap orada uygulanır. Takvim kartın gününden en çok 3 gün ileride görünebilir.</li>
+<li>Sonuç kare hızından etkilenmemeli: il işleri <b>gün sırası + il sırası</b> ile yapılır, her ilin rastgeleliği kendi tohumundan (gün, il) gelir. Aynı tohum = aynı oyun korunur.</li>
+<li>Web'de (iPhone linki) tek iş parçacığıyla (işi bölüşecek ikinci işçi olmadan) yeter; ölçüm tek iş parçacıklı çıktıdandır.</li>
+<li><b>Sınır:</b> sahte yük basit döngüdür; gerçek kurallar yazılınca yeniden ölçülür. Gerçek telefonda ölçülmedi.</li>
+</ul>
+<p><b>Kayıt:</b> her oyun ayının 1'inde ve arka plana geçerken. Durum sürümü 9: <code>tur</code> yerine <code>gun</code>; 8 ve öncesi kayıtlar yeni oyuna taşınmaz (il sahipliği nüfuza dönüşemez), oyuncuya bir cümleyle söylenir. Yarım kalan ay işinin kaldığı yer (<code>gun</code>, <code>sonraki_il</code>) kayda girer.</p>
+<h2>c) Nüfuz (K2)</h2>
+<ul>
+<li>Her ilde her ailenin <b>payı</b> vardır (0–100). Toplam en çok 100; kalan pay <b>sahipsizdir</b> (mahalle kabadayıları, küçük gruplar).</li>
+<li><b>Pay nereden gelir?</b></li>
+</ul>
+<div class="t"><table>
+<tr><th>Kaynak</th><th>Ne kadar</th><th>Nasıl kaybedilir</th></tr>
+<tr><td>Adam (o ilde duran)</td><td>hızlı, pahalı</td><td>çekilince ayda dörtte biri erir</td></tr>
+<tr><td>İşletme</td><td>yavaş, kalıcı</td><td>kapatılırsa, yakılırsa</td></tr>
+<tr><td>Rüşvet ağı (polis, belediye, liman)</td><td>orta, gizli</td><td>ifşa, yönetim değişimi</td></tr>
+<tr><td>Halk sevgisi</td><td>en yavaş, en sağlam</td><td>haraç çok sıkılırsa, masum zarar görürse</td></tr>
+</table></div>
+<ul>
+<li><b>Yayılma:</b> payı 35'i geçen ilden komşularına sızar; limandan limana deniz yoluyla; demiryolu hattı boyunca daha hızlı. Boş toprakta (çöl, kutup) yok denecek kadar az. Uzaklaştıkça zayıflar.</li>
+<li><b>Bulut, payın görüntüsüdür.</b> İl sınırı çizilmez; renk yoğunluğu payı anlatır. İki bulut değince renk karışır, sürtüşme varsa titreşir.</li>
+<li><b>Sürtüşme:</b> aynı ilde iki ailenin payı da 20'yi geçince her gün küçük bir ihtimalle olay doğar. Basamaklar: soğukluk → laf dalaşı → dükkân camı → kundak → silah. Her basamakta bir karar kartı: göz yum / konuş / karşılık ver. Üçüncü basamaktan sonra <b>çatışma</b> olabilir.</li>
+<li><b>Uzak illeri Kaptan ve Sağ Kol yönetir:</b> Kaptan bir ülkenin bir bölgesine, Sağ Kol bir kıtaya bakar. Oyuncu yalnız bir <b>niyet</b> verir: Büyüt · Koru · Sömür · Sessiz kal. Onlar karar kartı getirmez, ayda bir cümlelik haber yollar; huylarına göre niyeti biraz eğer (hırslı Kaptan "Koru"da bile komşuya el atar).</li>
+<li><b>Kazanma:</b> bir bölgede <i>söz sahibi</i> (pay ≥ 50), <i>hâkim</i> (≥ 75). Hedef: dönem sonunda dünyanın en geniş nüfuzu ya da açılış şehrine özgü hikâye hedefi.</li>
+<li><b>Kaybetme:</b> hiçbir ilde payı 10'u geçen yer kalmayınca aile çöker. <b>Kolay / orta:</b> en sadık Kaptan, küçük bir şehirde kalan birkaç adamla <b>BİR KEZ</b> yeniden başlar (aynı dünya, aynı gün; nüfuz ve kasa küçük). İkinci çöküşte oyun biter. <b>Zor:</b> ilk çöküşte biter. Sadık Kaptan kalmadıysa kolayda da biter; oyun bunu önceden kelimeyle uyarır.</li>
+</ul>
+<h2>d) Adam ve yürüyüş (K3)</h2>
+<ul>
+<li><b>Toplama tek yerden:</b> "Adam topla" kutusu: kaç kişi, hangi şehirden (halk sevgisi yüksekse ucuz). Sonra haritada hedefe sürükle.</li>
+<li><b>Birlik:</b> adı, önderi, sayısı, hedefi, emri (git / bekle / baskın / koru / gözcü) olan grup. Haritada küçük bir işaret; yürüdükçe izi soluk çizgiyle görünür.</li>
+</ul>
+<div class="t"><table>
+<tr><th>Yol</th><th>1900</th><th>1915</th><th>1930</th></tr>
+<tr><td>Yaya / at (il başına)</td><td>5 gün</td><td>4 gün</td><td>3 gün</td></tr>
+<tr><td>Tren (hattı olan iki il arası)</td><td>2 gün</td><td>1 gün</td><td>1 gün</td></tr>
+<tr><td>Otomobil / kamyon</td><td>–</td><td>3 gün</td><td>1 gün</td></tr>
+<tr><td>Gemi (kısa / okyanus)</td><td>3 / 14 gün</td><td>3 / 11 gün</td><td>2 / 8 gün</td></tr>
+</table></div>
+<ul>
+<li><b>Ortak saldırı:</b> birden çok birlik aynı hedefe, aynı gün varacak şekilde ayarlanır (hızlısı bekler). Haritada oklar tek hedefte birleşir, altında kelimeyle şans: <i>umutsuz · zor · başa baş · güçlü · kesin gibi</i>.</li>
+<li><b>Sis:</b> rakibin gücü tahmindir (kelime + aralık). Komşuluk, casus, haraç kesilen esnaf ve gazete sisi inceltir.</li>
+<li><b>Pusu:</b> gözcüsü olan il yoldaki birliği görür; haber alırsa pusu kurabilir (kart).</li>
+<li><b>Rakip aklı yalnız sınır illerini düşünür:</b> kendi payının değdiği iller ve bir adım ötesi. Ayda bir karar, ilin kendi gününde.</li>
+</ul>
+<h3>Arazi (02.12.2026, deneme değerleri <code>harita_deneme/veri/denge.json</code>)</h3>
+<p>Her ilin bir arazi türü var: ortalama engebe + yükseklik + bitki örtüsü (bataklık: bilinen 14 büyük sulak alan).</p>
+<div class="t"><table>
+<tr><th>Tür</th><th>İl</th><th>Yürüyüş hızı</th><th>Savunana</th><th>Pusu</th></tr>
+<tr><td>Ova</td><td>697</td><td>1,0</td><td>–</td><td>–</td></tr>
+<tr><td>Tepe</td><td>538</td><td>0,8</td><td>+%15</td><td>–</td></tr>
+<tr><td>Dağ</td><td>555</td><td>0,5</td><td>+%30</td><td>+20 puan</td></tr>
+<tr><td>Orman</td><td>472</td><td>0,7</td><td>+%15</td><td>+20 puan</td></tr>
+<tr><td>Bataklık</td><td>24</td><td>0,5</td><td>–</td><td>+10 puan</td></tr>
+<tr><td>Çöl</td><td>211</td><td>0,6</td><td>–</td><td>–</td></tr>
+</table></div>
+<ul>
+<li>İki il arası yol: yarısı bir ilin, yarısı ötekinin arazisinde. Örnek 1900 yaya: ova 5, tepe 6, orman 7, dağ 10 gün.</li>
+<li><b>Nehir:</b> sınırın en az %30'u büyük nehir boyuncaysa geçiş +1 gün (307 sınır). Büyük nehir üstündeki 400 bin ve üstü nüfuslu şehrin ili <b>köprü</b> sayılır, ceza yok (109 il).</li>
+<li><b>Tren araziden ve nehirden etkilenmez</b> (tünel, köprü). Deniz yolu da.</li>
+<li>Çatışma ve baskında savunanın gücü araziyle çarpılır; saldıranınki çarpılmaz.</li>
+<li>İl kartında kelimeyle: "Dağlık · yürüyüş yavaş · savunana avantaj · pusuya elverişli". Sayı yok.</li>
+<li>Nüfuzun yayılması henüz eski elle yazılmış dağ sırtlarını kullanıyor; gerçek araziye denge paketinde geçer.</li>
+<li><b>Görünüm:</b> uzakta düz atlas; yakınlaştıkça kabartma gölgesi (ışık sol üstten), nehir, göl, orman, çöl belirir. Kabartma düz resimdir (gerçek 3B değil). Eğik bakış yapılmadı: yazılar ve dokunma düz haritaya göre hesaplanıyor, kazancı az.</li>
+</ul>
+<h3>Aile ve soy ağacı (02.12.2026 gece, çekirdek <code>harita_deneme/cekirdek/kural_aile.gd</code>)</h3>
+<ul>
+<li><b>Üyeler:</b> Baba, eşi, çocuklar, kardeşler, yeğenler, damat, gelin, yenge, enişte, torun. Başlangıçta her ailede 6–8 kişi (adlar uydurma, ailenin kültürüne göre: İtalyan, Fransız, Çin, Türk, İspanyol, Rus listeleri).</li>
+<li><b>Zaman:</b> 1900–1933 her ay doğum (evli kadın 18–42 yaş, ayda ~%1,2), evlilik (18–32 yaş bekâr, ayda ~%2,5), yaşlanma, ölüm (aylık on binde 1 → 25, yaşa göre). 34 yılda bir aile ortalama 15–25 kişiye çıkar.</li>
+<li><b>Görev:</b> 18 yaşını geçen üye <b>Kaptan</b> ya da <b>Sağ Kol</b> olur. Aile üyesi Kaptan ihanet etmez (dışarıdan Kaptana göre en büyük fark). En çok 2 Sağ Kol.</li>
+<li><b>Yetenek</b> (18 yaşında bir kez): avukat (temiz iş: her ay polis ölçüsü düşer, tefecilik riski azalır), hesap bilir (Kaptan olursa hesapçı huy), kabadayı (sert huy), sözü geçer (sevilen huy, iyi varis).</li>
+<li><b>Baba ölürse:</b> oyuncuya <b>varis kartı</b> (en çok 3 aday: sözü geçen, çocuk, yaş sırası). Varis yoksa <b>aile sarsılır</b>: adamların sadakati çok düşer, her ilde sözün %15 erir, merkezdeki adamların yarısı gider; yaşlı bir dost ipleri alır.</li>
+<li><b>Evlilik:</b> oyuncuya <b>düğün kartı</b>: tanıdık bir aile / en yakın rakip aileyle evlilik (<b>ittifak</b>: o aileyle sürtüşme iner) / yalnız aile arasında.</li>
+<li><b>Yönetim gücü:</b> Kaptan üst sınırı = 6 + 2 × Sağ Kol + (yetişkin − 4) / 2; yedek merkez sayısı = 1 + Sağ Kol + yetişkin / 4. Aile büyüdükçe ikisi de artar.</li>
+<li><b>Ekran:</b> "Ailem" düğmesi → soy ağacı (kuşaklar, eş çizgisi, anne-baba çizgisi); yeni üye 4 ay boyunca parlar, haber satırında görünür ("Ailede yeni bir bebek: Saliha.").</li>
+</ul>
+<h3>İl karakteri (02.12.2026 gece)</h3>
+<ul>
+<li>Her ilin <b>gelir potansiyeli, polis gücü, halkın göz yumması, basın gücü</b> (−2..+2) ve <b>liman / başkent / sınır</b> etiketi var. 62 il elle (<code>tools/sehir_karakter.py</code>, kaynaklar <code>YERALTI_1900_1933.md</code> 7. bölüm), gerisi kural: il gelir verisinden (zengin il → gelir +, basın +, göz yumma −; kırsal → fakir, sakin).</li>
+<li>Etkisi: iş yeri geliri ± %20 / basamak; polisi güçlü ilde açık her iş her ay polis ölçüsünü arttırır; açılış süresi polis gücüyle uzar, göz yummayla kısalır.</li>
+<li>İl kartında tek satır (elle yazılmışsa o satır, değilse "zengin · polis güçlü · liman").</li>
+</ul>
+<h3>3B yakın bakış (02.12.2026 gece, <code>betikler/ucb.gd</code>, <code>golge/ucb.gdshader</code>)</h3>
+<ul>
+<li>Eğik bakış yakınlığından (4,2) sonra harita gerçek 3B araziye döner: ETOPO 2022 yükseklikleri (4096 × 2048, 18 kat abartma), eğik kamera, ufukta pus, küçük ağaçlar (orman yoğunluğundan), kar sınırı (enlem + mevsim).</li>
+<li>Düz harita katmanları (kara, deniz, sınır, nehir, nüfuz bulutu) bir dokuya çizilip aynen araziye giydirilir; ülke adları ve birlikler ekranda, arazideki yerlerinin üstünde.</li>
+<li>Kalite kendiliğinden: 3 tam ağaç · 2 az ağaç · 1 ağaçsız · 0 eğim azaltılmış. Ayarlar: Otomatik / Açık / Kapalı.</li>
+</ul>
+<h3>Çatışma (02.12.2026 akşam, çekirdek <code>harita_deneme/cekirdek/kural_catisma.gd</code>)</h3>
+<p>İki aile aynı ilde güçlenince aralarında <b>gerilim</b> doğar. Gerilim dört basamaklı bir merdivendir ve hem kelimeyle hem ilin üstünde bir işaretle görünür:</p>
+<div class="t"><table>
+<tr><th>basamak</th><th>çekirdek (<code>surt</code>)</th><th>ne olur</th></tr>
+<tr><td><b>sakin</b></td><td>0</td><td>Kimse kimseye dokunmaz.</td></tr>
+<tr><td><b>gergin</b></td><td>1–2</td><td>Laf atılır, selam verilmez. <b>RACON kartı</b> gelir.</td></tr>
+<tr><td><b>kaynıyor</b></td><td>3–4</td><td>Cam kırılır, depo yanar. "Vur" seçilirse ya da rakip vurursa <b>ÇATIŞMA</b> başlar.</td></tr>
+<tr><td><b>kan davası</b></td><td>ayrı kayıt</td><td>Aile üyesi öldüyse ya da aynı iki aile 3 kez üst üste çatıştıysa. Misilleme gelir.</td></tr>
+</table></div>
+<p><b>RACON kartı</b> dört seçenek sunar. Her birinin etkisi seçmeden ÖNCE kelimeyle yazar (sayı yok):</p>
+<ul>
+<li><b>Geri çekil:</b> biraz söz kaybedersin, ortalık sakinler.</li>
+<li><b>Masaya otur:</b> kasadan para gider, gerginlik iki basamak iner.</li>
+<li><b>Gözdağı:</b> sen güçlüysen (ildeki adam ve silah, karşınınkinin 1,3 katı) rakip geri adım atar; değilsen ortalık kızışır. Kart iki gücü "sen daha güçlüsün / denk / o daha güçlü" diye yazar.</li>
+<li><b>Vur:</b> rakip söz kaybeder, gerginlik artar; ortalık kaynıyorsa çatışma başlar.</li>
+</ul>
+<p><b>ÇATIŞMA</b> 1–3 gün sürer (dağlık ilde 3, ovada 1–2). Sonucu belirleyenler: ildeki adam, silah, arazi (dağ savunana yarar), Kaptan mizacı (sert Kaptan iki yanda da güçlü, sevilen Kaptanın mahallesi savunmada yardım eder), ildeki söz ve polis (sert polisli ilde iki taraftan da adam tutulur). Sonuç kartı kayıpları yalnız kelimeyle verir ("birkaç adam", "çok adam"), söz değişimini, zarar gören işi ve gazete manşetini yazar.</p>
+<p><b>KAN DAVASI</b> aynı iki aile arasında açılır. Açıkken zarar gören taraf her ay bir misilleme yapabilir. Üç yolla biter: <b>arabulucu</b> (kasadan büyük para), <b>haraç</b> (bir ilde sözünü bırakırsın) ya da <b>evlilik</b> (ailenden biri karşı aileyle evlenir; bekar üye gerekir).</p>
+<p>İl kartında aile renkleriyle bir <b>pay çubuğu</b> ve kimin neden önde olduğunu söyleyen tek cümle vardır ("Palermo önde: limanda iki kat adamı var").</p>
+<p>Rakip yapay zekâ aynı kuralları kullanır: zayıfa racon keser, güçlüden kaçar (kendi gücü karşınınkinin altındaysa "geri çekil" ya da "masaya otur" seçer).</p>
+<p>Ölçü: 10 otomatik oyunda 15 dakikada en az 2 racon/çatışma anı; 90 saniyeden uzun boş an sayılır ve raporda yazar.</p>
+<h2>e) Ekonomi ve ayarlar</h2>
+<ul>
+<li><b>Tek kutu, dört kol:</b> Haraç · Polis ve basın payı · Mahalleye yardım · Silah bütçesi. Her kol beş basamaklı. "Bu il için ayrı ayarla" isteyene bir dokunuş ötede.</li>
+<li><b>Haraç çok sıkılırsa</b> esnaf önce söylenir, sonra polise ya da siyasetçiye gider; rakip "ben daha azını alırım" der.</li>
+<li><b>Polis payı artınca hem gelir hem gider artar</b> (daha çok iş açık yapılır); küçük ilde anlamsızdır, kutu bunu söyler.</li>
+<li><b>Sayı yerine kelime.</b> Para ve tarih dışında ekranda çıplak sayı yoktur; merak eden kelimeye basınca nedenini okur.</li>
+</ul>
+<div class="t"><table>
+<tr><th>Ölçü</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>Polis</td><td>uyuyor</td><td>kulak kabartıyor</td><td>peşinde</td><td>kapıda</td><td>avda</td></tr>
+<tr><td>Halk</td><td>nefret ediyor</td><td>çekiniyor</td><td>alışmış</td><td>seviyor</td><td>senin için yalan söyler</td></tr>
+<tr><td>Haraç</td><td>gönül rızası</td><td>makul</td><td>sıkı</td><td>boğaz</td><td>can yakıyor</td></tr>
+<tr><td>Basın</td><td>habersiz</td><td>dedikodu</td><td>köşe yazısı</td><td>manşet</td><td>her gün birinci sayfa</td></tr>
+<tr><td>Nüfuz</td><td>duyulmadın</td><td>tanınıyorsun</td><td>sözün geçiyor</td><td>söz sahibi</td><td>hâkim</td></tr>
+<tr><td>Adamların</td><td>yetmez</td><td>idare eder</td><td>yeterli</td><td>kalabalık</td><td>taşıyor</td></tr>
+<tr><td>Sadakat</td><td>gözü dışarıda</td><td>tereddütlü</td><td>yerinde</td><td>bağlı</td><td>ölümüne</td></tr>
+<tr><td>Rakip gücü</td><td>sinek</td><td>ufak</td><td>denk</td><td>ağır</td><td>dev</td></tr>
+<tr><td>Kasa</td><td>borç</td><td>dar</td><td>rahat</td><td>dolu</td><td>taşıyor</td></tr>
+<tr><td>Sürtüşme</td><td>sakin</td><td>soğukluk</td><td>gergin</td><td>patlamak üzere</td><td>kan</td></tr>
+</table></div>
+<h2>f) Rakipler</h2>
+<ul>
+<li>Aynı kurallarla oynar, <b>hile yok</b>; zorluk yalnız gelir çarpanıyla ayarlanır.</li>
+<li>Casus yollar, molotofla sabotaj yapar, haracını engeller, polise senin adını verir, basına para yedirir. Oyuncu da aynısını yapar; <b>nasıl yapıldığı anlatılmaz</b>, yalnız karar ve sonuç görünür.</li>
+<li>Her ailenin huyu (Tüccar, Saldırgan, Temkinli, Fırsatçı) ve bir <b>takıntısı</b> (bir liman, bir düşman, bir gazete) vardır; oyuncu bunu zamanla öğrenir.</li>
+<li>Rakip hakkında her bilgi bir kaynağa bağlıdır: "Komşu esnaf diyor ki…".</li>
+<li><b>Dünya herkese aynı vurur:</b> deprem, savaş ve göç rakipleri de aynı kuralla etkiler (aşağıda h). Rakip de felaketten kâr edemez, sivile şiddet uygulayamaz.</li>
+<li><b>Devlet de bir taraftır:</b> gizli devlet işini (h) rakip de alabilir; kimin hangi devlete yakın olduğu bir ilişkidir, haberlerden sezilir.</li>
+</ul>
+<h2>g) İlerleme</h2>
+<ul>
+<li><b>Süreyle değil başarıyla açılır.</b></li>
+</ul>
+<div class="t"><table>
+<tr><th>Açılan</th><th>Koşul</th></tr>
+<tr><td>Kaçakçılık ağı</td><td>3 liman şehrinde söz sahibi ol</td></tr>
+<tr><td>Gizli bar zinciri</td><td>İçki yasağı olan bir ülkede 2 ilde hâkim ol</td></tr>
+<tr><td>Nakliye şirketi (kapak)</td><td>Bir birliği trenle 10 kez sorunsuz yürüt</td></tr>
+<tr><td>Basın dostu</td><td>Bir kötü haberi üç gün içinde unuttur</td></tr>
+<tr><td>Banka ortaklığı</td><td>Buhrandan önce kasayı "dolu" tut</td></tr>
+<tr><td>Sağ Kol</td><td>3 Kaptanın aynı anda "bağlı" olsun</td></tr>
+</table></div>
+<ul>
+<li><b>Rütbe (senin):</b> Sokak → Mahalle → Şehir → Bölge → Ülke → Kıta. Her basamak yeni bir karar türü açar, sayı bonusu vermez.</li>
+<li><b>Gazete manşeti:</b> başardığın her basamak bir <i>Yedi Liman Postası</i> ön sayfası olur; resim olarak kaydedilir, paylaşılır (Y8).</li>
+</ul>
+<h2>h) Hikâyeler</h2>
+<ul>
+<li><b>Tarihli olaylar:</b> <code>YERALTI_1900_1933.md</code> takvimi (48 olay). Günü gelince gazete ön sayfası. Sekiz büyük olay oyunu durdurur: Büyük Savaş, 1918 dağılması, ABD içki yasağı, İstanbul'un işgali, Büyük Taarruz, Cumhuriyet, Buhran, yasağın sonu.</li>
+<li><b>Deprem</b> (San Francisco 1906, Messina 1908, Mürefte 1912, Kanto 1923): o bölgede gelir ve adam düşer (kelimeyle), bir <b>yardım kartı</b> çıkar (para / barınak / gemi yolla). Yardım halk sevgisi getirir. <b>Felaketten kâr yok:</b> yağma, ihale, fiyat artırma seçeneği yazılmaz.</li>
+<li><b>Savaş ve göç bölgesi:</b> gelir ve adam düşer, bazı yollar kapanır, göç komşu illere akar (oralarda nüfus ve iş artar, oyuncuya barınak / iş bulma kartı). Kitlesel kıyımlar adıyla anılmaz, olay ya da kart olmaz. Oyuncu ya da rakip sivillere, bir halka ya da dine yönelik şiddetin aracı <b>olamaz</b>: öyle bir seçenek yoktur.</li>
+<li><b>Gizli devlet işi:</b> seyrek, seçimli hikâye. Devletin bir adamı (uydurma) bir iş ister: askerî depo, kaçak silah sevkiyatı, rakip örgüt, gizli belge. <b>Hedef her zaman devlet / askerî varlık ya da rakip örgüttür, sivil asla.</b> Ödül: polis göz yumar, para ya da koruma. Risk: öbür devlet düşman olur, basın öğrenir. Reddetmek her zaman bir seçenektir ve cezası hafiftir. Ülkeler gerçek, kişiler uydurma; <b>nasıl yapıldığı anlatılmaz.</b></li>
+<li><b>Kan ve işkence gösterilmez</b> (Noyan onayı): şiddet haber ve sonuç olarak yazılır.</li>
+<li><b>Anlatıcı:</b> yazı + müzik. Seslendirme dilimden sonra ayrı karar.</li>
+<li><b>Seçimli hikâyeler:</b> 3–5 adım, adım başına en çok 3 seçenek. Her seçenekte <b>NEDEN</b> (bunu isteyen kim, niye şimdi) ve <b>SONUÇ</b> (ne olacağı kelimeyle: "polis kulak kabartır, esnaf rahatlar") yazar. Sürpriz pay vardır ama tersi çıkmaz: "olabilir" denmeyen olmaz.</li>
+<li>Büyük kartlar oyunu durdurur; küçük haberler üstte 7 saniye görünüp kaybolur, kaydı Haberler'de kalır.</li>
+</ul>
+<h2>i) Açılış (K5)</h2>
+<ol>
+<li><b>Belgesel girişi</b> (20–30 sn, dokununca atlanır): harita 1900'den hızla akar, anlatıcı yazıyla dört cümle, bulutlar ilk kez görünür, "1900. Daha kimse adını bilmiyor." ile durur.</li>
+<li><b>Şehir seçimi:</b> beş kart, haritada beş ışık.</li>
+<li><b>İlk karar kartı</b> 10 saniye içinde.</li>
+</ol>
+<div class="t"><table>
+<tr><th>Şehir</th><th>İlk kart</th><th>İlk 10 dakikanın farkı</th></tr>
+<tr><td>İstanbul</td><td>Mahallenin sözü geçen yaşlısı bir iyilik istiyor</td><td>Söz ve itibar: pay önce halk sevgisinden gelir; savaş ve işgal saati tıklıyor</td></tr>
+<tr><td>New York</td><td>Rıhtımda iki işveren aynı gün koruma istiyor</td><td>Para hızlı, polis hızlı; 1920'ye hazırlık yarışı</td></tr>
+<tr><td>Palermo</td><td>Limon bahçesinin bekçisi kayboldu</td><td>Kırsal: adam az, sadakat yüksek; 1925'te gelecek fırtınaya sığınak kurmak</td></tr>
+<tr><td>Marsilya</td><td>Bir gemi kaptanı yükünü saklamanı istiyor</td><td>Deniz: kısa gemi yolları, her limanda küçük pay</td></tr>
+<tr><td>Şanghay</td><td>İmtiyaz sınırında bir kumarhane el değiştiriyor</td><td>Üç hukuk bölgesi: sokağı geçen kurtulur; devrim yaklaşıyor</td></tr>
+</table></div>
+<h2>j) Görünüm</h2>
+<ul>
+<li><b>A Koyu art deco (varsayılan), B Göz yormayan kâğıt, C Yumuşak sinema</b>; oyuncu seçer, hatırlanır.</li>
+<li><b>Tablo ekranı YASAK.</b> Bilgi haritanın üstünde, kartta ya da gazetede durur. Bir ekranda en çok üç karar.</li>
+<li>Telefonda <b>tek el</b>: bütün düğmeler altta; dokunma alanı ≥ 44 birim; dik ve yatay.</li>
+<li>Yazı / zemin kontrastı ≥ 4,5:1 (<code>tools/kontrast.py</code> her değişiklikte koşulur).</li>
+<li>Bulut denizde en çok %25 görünür, üst üste binince koyulaşmaz. Şehir adı ülke adından önceliklidir; ülke adı hiçbir şehrin adına ya da noktasına değmez (ölçülür, hedef 0).</li>
+<li><b>Oyuncunun kendi bulutu her tarzda bellidir:</b> diğerlerinden biraz yoğun (A ve C'de +%20, <b>B'de +%35</b>; B'nin bulutu 0,43 yoğunlukta, yoksa kaybolur) ve yavaş nefes alan bir parıltı (4 saniyede bir, ±%8). "Hareketi azalt" ayarı açıksa parıltı durur, yoğunluk kalır. Yazı kontrastı bu haliyle yeniden ölçülür.</li>
+</ul>
+<h2>k) Y1–Y10</h2>
+<p>Y1. İlk 30 saniye: oyunu açan biri neden kalır? (belgesel girişi, ilk sürpriz)</p>
+<p>Y2. Her an en az bir anlamlı karar + bir küçük sürpriz var mı?</p>
+<p>Y3. Oyuncu ilerlediğini GÖRÜYOR mu? (yayılan bulut, açılan hedef, rütbe, gazete manşeti)</p>
+<p>Y4. Sayı mı gösteriyoruz, his mi? Sayıyı kelimeye ve görsele çevir.</p>
+<p>Y5. "Benim hikâyem" anı var mı? (adı olan Kaptan, ihanet, eski dost, gazeteci)</p>
+<p>Y6. Rakip de oyuncuya aynısını yapıyor mu? (casus, sabotaj, haraç engelleme; hile yok)</p>
+<p>Y7. Telefonda tek elle oynanabiliyor mu, dokunma alanı ≥ 44 piksel mi, 2 dakikada bir anlamlı an var mı?</p>
+<p>Y8. Arkadaşına gösterilecek, paylaşılacak bir an var mı? (manşet, ekran görüntüsü kartı)</p>
+<p>Y9. Geri gelme sebebi var mı? (sezon, etkinlik, yeni dönem)</p>
+<p>Y10. Noyan'ın düşünmediği ama isteyeceği ne var? Söyle ve maliyetiyle öner.</p>
+<p>(Y2 ve Y7'nin bu blokta verilen "akan zaman" uyumlu hali yukarıdakidir.)</p>
+<p>Bunlar <b>SABİT kurallardır</b>: her yeni özellikte bu 10 soruya cevap yazılır.</p>
+<p><b>Bu tasarımın cevapları</b></p>
+<div class="t"><table>
+<tr><th>No</th><th>Cevap</th><th>Bölüm</th></tr>
+<tr><td>Y1</td><td>20–30 sn belgesel girişi, "1900. Daha kimse adını bilmiyor."; ilk karar kartı 10 saniye içinde</td><td>i</td></tr>
+<tr><td>Y2</td><td>Olay dağıtıcısı: son karardan 45 gerçek saniye geçince sıradaki uygun kartı öne çeker, 15 saniyeden önce ikincisini vermez; arada küçük haberler</td><td>h, b</td></tr>
+<tr><td>Y3</td><td>Bulut gün gün yayılır; açılımlar başarıya bağlı; rütbe ve manşet</td><td>c, g</td></tr>
+<tr><td>Y4</td><td>Para ve tarih dışında çıplak sayı yok; on ölçünün beşer basamaklı kelime tablosu</td><td>e</td></tr>
+<tr><td>Y5</td><td>Adı, huyu ve sadakati olan Kaptanlar ve Sağ Kollar; ihanet, eski dost, gazeteci hikâyeleri</td><td>c, h</td></tr>
+<tr><td>Y6</td><td>Rakip casus, molotof, haraç engelleme, ihbar kullanır; oyuncu da; aynı kurallar</td><td>f</td></tr>
+<tr><td>Y7</td><td>Düğmeler altta, ≥ 44 birim, dik ve yatay; açınca bekleyen karar 3 saniyede</td><td>b, j</td></tr>
+<tr><td>Y8</td><td><i>Yedi Liman Postası</i> ön sayfası, "Kaydet" ile resim (denemede çalışıyor)</td><td>g, h</td></tr>
+<tr><td>Y9</td><td><b>Dilimde yok.</b> Beş başlangıç şehri yeniden oynatır; sezon ve etkinlik dilimden sonra ayrı karar ister</td><td>i, n</td></tr>
+<tr><td>Y10</td><td>Öneri: oyun sonunda <b>"senin haritan" belgeseli</b> — 33 yılın 20 saniyelik hızlı akışı, resim ya da kısa film olarak kaydedilir. Maliyet 6–8 saat (bulut geçmişi zaten günlük tutulursa)</td><td>–</td></tr>
+</table></div>
+<h2>l) İçerik sınırları</h2>
+<p>(CLAUDE.md'deki liste; aynısı.)</p>
+<ol>
+<li>Gerçek kişi, gerçek şirket, gerçek dava ve yakın tarihli gerçek suç adı yok; yaşayan kişi adı hiç yok.</li>
+<li>Olgu gerçek, kişi ve aile uydurma. Gerçek bir kasaba veya halk "mafya" diye anılmaz; bir halk, din ya da mezhep suçla eşleştirilmez.</li>
+<li>Uyuşturucu, insan ticareti, fuhuş, çocuk ve cinsel içerik yok.</li>
+<li>Hayvan dövüşü yok. Gerçek silah adı ve silah / sabotaj yapım ayrıntısı yok; "nasıl yapılır" anlatılmaz.</li>
+<li>Kan ve işkence gösterilmez; şiddet haber ve sonuç olarak anlatılır.</li>
+<li>Hiçbir mevcut oyunun dosyası, görseli, karakteri, simgesi, arayüz düzeni ya da haritası kopyalanmaz.</li>
+<li>Rakipler hile yapmaz; zorluk yalnız gelir çarpanıyla.</li>
+<li>Gerçek gazete adı yok.</li>
+</ol>
+<h2>m) Dikey dilim planı (tüm dünya, 1900–1933)</h2>
+<p>Dilim = beş şehirden biriyle başlanıp 1933'e kadar oynanabilen, bitmiş gibi duran oyun. Saatler benim çalışma tahminim (±%30).</p>
+<div class="t"><table>
+<tr><th>#</th><th>İş paketi</th><th>Saat</th><th>"Bitti" ölçütü</th></tr>
+<tr><td>1</td><td>Çekirdek: gün motoru, il işlerini kareye yayma, tohum, kayıt sürüm 9; <b>gerçek cihaz ölçümü (<code>?olcum=1</code>)</b></td><td>10,5</td><td>Aynı tohum iki farklı kare hızında birebir aynı; telefonda iş dilimi %95 ≤ 8 ms; kaydet–yükle ay ortasında aynı</td></tr>
+<tr><td>2</td><td>Nüfuz: paylar, kaynaklar, yayılma, bulutu besleme</td><td>12</td><td>Tek aile 10 yılda komşulara yayılıyor; toplam hiçbir ilde 100'ü geçmiyor; 34 yıl koşusu &lt; 60 sn</td></tr>
+<tr><td>3</td><td>Birlikler ve yürüyüş (K3), ortak saldırı, pusu, sis; <b>gerçek cihaz ölçümü (<code>?olcum=1</code>)</b></td><td>26,5–36,5</td><td>Birlik gün gün yürüyor, üç ilden ortak saldırı aynı gün varıyor; 300 birlikte 30 FPS altına düşmüyor</td></tr>
+<tr><td>4</td><td>Sürtüşme, çatışma, olay dağıtıcısı (Y2)</td><td>10</td><td>30 dakikalık otomatik oyunda iki kart arası 59–120 sn (02.12 öğle: önce "en çok 60 sn"; Noyan: dakikada en çok 1 kart, 2 dakikada en az 1)</td></tr>
+<tr><td>5</td><td>Ekonomi kutusu, kelime tabloları</td><td>8</td><td>Ekranda para ve tarih dışında çıplak sayı yok (deneme tarıyor)</td></tr>
+<tr><td>6</td><td>Rakip aklı: sınır illeri, casus, sabotaj, haraç engelleme</td><td>16</td><td>30 oyun × 34 yıl: rakipler birbirini ve oyuncuyu etkiliyor; zor kipte rakip aklıyla 2–4 zafer / 30</td></tr>
+<tr><td>7</td><td>Kaptan / Sağ Kol, niyetler, haberleri; <b>kaybetme ve yeniden başlama (+4)</b></td><td>12</td><td>40 illik oyunda aylık oyuncu işi ≤ 3 dokunuş; kolay / orta bir kez kalkıyor, zor bitiyor</td></tr>
+<tr><td>8</td><td>Hikâyeler: motor + 10 hikâye + 54 tarihli olay (12); <b>deprem, savaş, göç (+3); gizli devlet işi (+4); Anadolu günlerini oyun verisine bağlama (+1); gün gün tarih, kalan 12 bölge (+56, <code>TARIH_GUN_GUN.md</code>)</b></td><td>76</td><td>Her seçenekte NEDEN ve SONUÇ var (deneme tarıyor); devlet işlerinde sivil hedef 0 (elle liste)</td></tr>
+<tr><td>9</td><td>İlerleme, rütbe, manşetler (6); <b>20 sn belgesel (+6–8); dönem sonu (+3)</b></td><td>15–17</td><td>Altı açılımın hepsi otomatik oyunda en az bir kez açılıyor; dönem sonunda kayıt duruyor</td></tr>
+<tr><td>10</td><td>Açılış: belgesel, beş şehir, ilk kartlar</td><td>10</td><td>Açılıştan ilk karara ≤ 45 sn; atlanınca ≤ 10 sn</td></tr>
+<tr><td>11</td><td>Arayüz: kartlar, haberler, ayarlar, üç tarz</td><td>14</td><td>Tablo ekranı yok; 44 birim ve 4,5:1 denemeden geçiyor; dik / yatay</td></tr>
+<tr><td>12</td><td>TR / EN</td><td>5</td><td>Eksik 0, taşma 0</td></tr>
+<tr><td>13</td><td>Denge simülasyonu, telefon denemesi, yayın</td><td>12</td><td>Kolay / orta / zor hedef aralıkta; gerçek telefonda 5x en yavaş %5 ≥ 30 FPS</td></tr>
+<tr><td></td><td><b>Toplam</b></td><td><b>227–239 saat</b> (gün gün tarihin kalan 56 saati dahil)</td><td></td></tr>
+</table></div>
+<p><b>Sıra değişti (Noyan, 02.12.2026 — "oyuncunun eline iş ver"):</b> 4'ten sonra önce <b>5</b> (ekonomi kutusu + işletmeler), sonra <b>7'nin çekirdeği</b> (Kaptan atama), sonra <b>6</b>. Bunlarla birlikte "İlk Oynanış" sürümü: tek kutu (haraç, polis-basın payı, yardım, silah; her ayarın yanında kelimeyle etkisi), dönemin işleri (koruma parası, tefecilik, kumar salonu, liman işi, kaçak içki — yasak olan yerde), il kartından iş açma, kilitli işlerde "nasıl açılır", 3 dokunuşla adam yolla (il → Adam yolla → Gönder), üstte tek satır HEDEF (ödüllü), 6 sayfalık Aile Rehberi. 5 ve 7'nin geri kalanı (niyetler, haberler, kaybetme) kendi paketinde.</p>
+<p>Toplam 149–159'dan nasıl çıktı: belgesel 6–8, kaybetme 4, gizli devlet işi 4, deprem / savaş / göç 3, dönem sonu 3, Anadolu 1, iki cihaz ölçümü 1. <b>Gerçek cihaz ölçümü paket 13'e bırakılmaz:</b> paket 1 ve paket 3 biter bitmez Noyan'ın telefonunda <code>?olcum=1</code>; 5x'te iş dilimi %95 8 ms'yi ya da en yavaş %5 30 FPS'i tutmazsa sonraki pakete geçilmez.</p>
+<p><b>0.7'den korunanlar:</b> harita hattı (2.497 il, komşuluk, deniz yolları), kayıt düzeni (yedekli yazma, yuvalar, sürüm göçü), TR / EN çeviri dosyası ve taşma denemesi, deneme düzeni (aynı tohum, 30 oyunluk koşu, hız ölçümü), yayın hattı, hikâye motorunun dosya biçimi, görüş gönder, huy (kişilik) tablosu. Harita denemesinden: çizim, bulut, zaman, gazete, üç tarz.</p>
+<p><b>Atılanlar:</b> tur düzeni · il sahipliği · arayüzün tamamı · il il adam basma · İşletmeler ekranı ve süreli inşaat · siyaset puanı ve dört bağlanan kişi ekranı · silah bütçesi çubuğu (tek kutuya girer) · 1920–2040 çağları (dilim 1900–1933) · 12 Türkiye çetesi perdesi · 1.508 illik harita · il başlangıç zorluğu ölçümü.</p>
+<p><b>474 deneme ne olur</b></p>
+<div class="t"><table>
+<tr><th>Dosya</th><th>Sayı</th><th>Geçerli kalan</th><th>Yeniden yazılan</th><th>Atılan</th></tr>
+<tr><td>test_harita</td><td>118</td><td>~95 (komşuluk, deniz yolu, dokunma, ad)</td><td>~15 (il sayısı, etiket)</td><td>~8</td></tr>
+<tr><td>test_dil</td><td>29</td><td>~20</td><td>~9 (pencereler değişiyor)</td><td>0</td></tr>
+<tr><td>test_oyun</td><td>134</td><td>~25 (para, kayıt, yol bulma, tohum)</td><td>~60 (çatışma, yol, baskın güne göre)</td><td>~49 (tur, sahiplik, inşaat süresi)</td></tr>
+<tr><td>test_yapay_zeka</td><td>51</td><td>~10 (huylar, hile yok)</td><td>~35</td><td>~6</td></tr>
+<tr><td>test_aile</td><td>47</td><td>~18 (rütbe, sadakat, ihanet)</td><td>~20</td><td>~9</td></tr>
+<tr><td>test_cag</td><td>67</td><td>~8 (takvim, eskime mantığı)</td><td>~14</td><td>~45</td></tr>
+<tr><td>test_siyaset</td><td>28</td><td>~6 (halk sevgisi, haber)</td><td>~14</td><td>~8</td></tr>
+<tr><td><b>Toplam</b></td><td><b>474</b></td><td><b>~182</b></td><td><b>~167</b></td><td><b>~125</b></td></tr>
+</table></div>
+<p>Sayılar kestirimdir. <b>Paket 1'de ölçülen:</b> değişmeden koşan 0 (hepsi eski tur düzenini kuruyor); 14 deneme yeni çekirdeğe uyarlandı, 14'ü geçiyor; geri kalanı ilgili pakette uyarlanır. 474'ün tamamı 0.7 kodunda geçiyor (01.12.2026).</p>
+<h2>n) Açık sorular</h2>
+<p>(1–5 numaralı sorular 01.12.2026 ~08:50'de kapandı: kaybetme c, ufuk b, Anadolu <code>ANADOLU_1918_1923.md</code>, karanlık olaylar h, anlatıcı h.)</p>
+<ol>
+<li><b>1933 sonrası dönemlerde, özellikle 1970'ten sonra, yeraltının ana işi ne olacak?</b> Uyuşturucu mağaza kuralıyla yasak; yerine ne (kaçakçılık, kumar, kara para, ihale, sahte mal …)? Günümüze yaklaştıkça "yaşayan kişi adı yok" kuralı nasıl korunur? Karar sonra.</li>
+</ol>
+<div class="t"><table>
+<tr><th>Taslak</th><th>İş</th><th>Artısı</th><th>Eksisi</th></tr>
+<tr><td>A. Kara para ve kapak şirketler</td><td>Para yıkama, banka, emlak</td><td>Her çağda var, ekranda kolay anlatılır</td><td>Görsel olarak sakin; heyecanı hikâyeyle verilmeli</td></tr>
+<tr><td>B. Kaçak mal</td><td>Sigara, akaryakıt, elektronik, sahte marka, antika</td><td>Liman ve yol oyununa tam oturur</td><td>Gerçek marka adı yasak, hepsi uydurma olmalı</td></tr>
+<tr><td>C. Kumar ve bahis</td><td>Gizli salon, şike, sonra çevrim içi</td><td>Net gelir, polis–basın gerilimi iyi</td><td>Mağaza yaş sınırını yükseltebilir; oyun içinde gerçek kumar oynatılmaz</td></tr>
+<tr><td>D. İhale ve nüfuz ticareti</td><td>Belediye, inşaat, liman işletmesi</td><td>Siyaset katmanını canlı tutar</td><td>Yakın tarihe benzetilme riski en yüksek seçenek</td></tr>
+<tr><td><b>E. Karışım (öneri)</b></td><td>1933–70 kaçak mal + kumar; 1970 sonrası kara para + sahte mal + siber dolandırıcılık (sonuç olarak, yöntem yok)</td><td>Her dönemin ana işi değişir, dönem dönem satmaya uygun</td><td>Her döneme ayrı denge</td></tr>
+</table></div>
+<p>"Yaşayan kişi adı yok" için taslak: 1970 sonrası hiçbir olayda kişi adı yok; yalnız kurum türü ("bir banka", "hükûmet"); son 30 yılda tarihli suç olayı yok, yalnız genel dünya olayları (kriz, seçim, teknoloji); her olay metni yazılmadan önce ad taraması (deneme).</p>
+</main></html>
